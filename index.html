@@ -1,663 +1,531 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get Your Dream Target Gift Card</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: white;
-        }
-
-       /* Live Activity Panel */
-.live-activity {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    z-index: 1000;
-    transition: all 0.3s ease;
-}
-
-.live-activity.collapsed {
-    width: 90px;
-    padding: 12px;
-    cursor: pointer;
-}
-
-.live-activity.expanded {
-    width: 280px;
-    padding: 16px;
-}
-
-.live-toggle-btn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #333;
-}
-
-.live-activity-content {
-    display: none;
-}
-
-.live-activity.expanded .live-activity-content {
-    display: block;
-}
-
-.live-activity.collapsed .live-activity-content {
-    display: none;
-}
-
-.close-btn {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: #ef4444;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.live-activity.collapsed .close-btn {
-    display: none;
-}
-
-        .live-activity-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 12px;
-            color: #333;
-            font-weight: 600;
-        }
-
-        .live-indicator {
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
-            margin-right: 8px;
-        }
-
-        .activity-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 14px;
-            color: #666;
-        }
-
-        .activity-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .activity-count {
-            background: #ef4444;
-            color: white;
-            padding: 4px 8px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .activity-count.yellow {
-            background: #f59e0b;
-        }
-
-        .activity-number {
-            font-weight: 600;
-            color: #333;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #cc0000, #ff3333, #ff6666);
-            color: white;
-            padding: 80px 20px 80px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .limited-offer {
-            background: #f59e0b;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            display: inline-block;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 40px;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 30px;
-            line-height: 1.1;
-        }
-
-        .hero .target-text {
-            color: #f59e0b;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 40px;
-            opacity: 0.95;
-            max-width: 600px;
-        }
-
-        .cta-button {
-            background: #f59e0b;
-            color: white;
-            padding: 16px 32px;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            margin-bottom: 40px;
-        }
-
-        .cta-button:hover {
-            background: #d97706;
-            transform: translateY(-2px);
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 40px;
-            font-size: 14px;
-        }
-
-        .stat-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        /* Why Choose Section */
-        .why-choose {
-            padding: 40px 20px;
-            background: white;
-            position: relative;
-            z-index: 2;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #1f2937;
-        }
-
-        .section-subtitle {
-            font-size: 1.2rem;
-            color: #6b7280;
-            margin-bottom: 60px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .feature-card {
-            padding: 40px 20px;
-            border-radius: 12px;
-            border: 1px solid #f3f4f6;
-            background: white;
-        }
-
-        .feature-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 24px;
-            font-size: 32px;
-            color: white;
-        }
-
-        .feature-icon.red {
-            background: #cc0000;
-        }
-
-        .feature-icon.yellow {
-            background: #f59e0b;
-        }
-
-        .feature-icon.black {
-            background: #1f2937;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: #1f2937;
-        }
-
-        .feature-card p {
-            color: #6b7280;
-            line-height: 1.6;
-        }
-
-        /* How to Get Section */
-        .how-to-get {
-            padding: 40px 20px;
-            background: #f9fafb;
-            position: relative;
-            z-index: 2;
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-top: 60px;
-        }
-
-        .step-card {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .step-number {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 24px;
-            font-size: 24px;
-            font-weight: 700;
-            color: white;
-        }
-
-        .step-number.red {
-            background: #cc0000;
-        }
-
-        .step-number.yellow {
-            background: #f59e0b;
-        }
-
-        .step-number.black {
-            background: #1f2937;
-        }
-
-        .step-card h3 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 16px;
-            color: #1f2937;
-        }
-
-        .step-card p {
-            color: #6b7280;
-            line-height: 1.6;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, #cc0000, #ff3333);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .cta-section h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .cta-section p {
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-            opacity: 0.95;
-        }
-
-        .user-count {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 30px;
-            font-size: 14px;
-        }
-
-        .user-avatars {
-            display: flex;
-        }
-
-        .user-avatars .avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: #f59e0b;
-            border: 2px solid white;
-            margin-left: -8px;
-        }
-
-        .user-avatars .avatar:first-child {
-            margin-left: 0;
-        }
-
-        /* Testimonials */
-        .testimonials {
-            padding: 40px 20px;
-            background: white;
-            position: relative;
-            z-index: 2;
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 60px;
-        }
-
-        .testimonial-card {
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid #f3f4f6;
-            background: white;
-        }
-
-        .stars {
-            color: #f59e0b;
-            font-size: 18px;
-            margin-bottom: 16px;
-        }
-
-        .testimonial-card blockquote {
-            font-style: italic;
-            color: #6b7280;
-            margin-bottom: 16px;
-            line-height: 1.6;
-        }
-
-        .testimonial-author {
-            font-weight: 600;
-            color: #1f2937;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-           
-            .hero p {
-                font-size: 1.1rem;
-            }
-           
-            .live-activity {
-                width: 250px;
-                right: 10px;
-                top: 10px;
-            }
-           
-            .hero-stats {
-                flex-direction: column;
-                gap: 20px;
-                align-items: flex-start;
-            }
-
-            .hero {
-                padding: 20px 20px 20px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Live Activity Panel -->
-<div class="live-activity collapsed" id="live-activity" onclick="toggleLiveActivity()">
-    <div class="live-toggle-btn">
-        <div class="live-indicator"></div>
-        <span>See Live</span>
-    </div>
-   
-    <div class="live-activity-content">
-        <button class="close-btn" onclick="collapseLiveActivity(event)">×</button>
-        <div class="live-activity-header">
-            <div class="live-indicator"></div>
-            <span>Live Activity</span>
-        </div>
-        <div class="activity-item">
-            <span>👥 Online Now</span>
-            <span class="activity-count" id="online-count">78</span>
-        </div>
-        <div class="activity-item">
-            <span>⚡ Claimed Today</span>
-            <span class="activity-count yellow" id="claimed-count">147</span>
-        </div>
-        <div class="activity-item">
-            <span>🎁 Total Redeemed</span>
-            <span class="activity-number" id="total-redeemed">12,340</span>
-        </div>
-    </div>
-</div>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="limited-offer">⚡ Limited Time Offer</div>
-            <h1>Get Your Dream<br><span class="target-text">Target Gift Card</span></h1>
-            <p>Unlock endless shopping possibilities with exclusive Target gift cards. Complete simple tasks and earn your rewards today!</p>
-            <button class="cta-button" onclick="claimGiftCard()">
-                🎁 Claim Your Gift Card Now
-            </button>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span>⏱️</span>
-                    <span>Takes 2-5 minutes</span>
-                </div>
-                <div class="stat-item">
-                    <span>👥</span>
-                    <span>12,000+ satisfied users</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Choose Section -->
-    <section class="why-choose">
-        <div class="container">
-            <h2 class="section-title">Why Choose Our Target Gift Cards?</h2>
-            <p class="section-subtitle">Get access to everything you love with our exclusive reward system</p>
-           
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon red">🛍️</div>
-                    <h3>Everything You Need</h3>
-                    <p>Shop for home decor, beauty, fashion, electronics, and more all in one place</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon yellow">⭐</div>
-                    <h3>Trusted Platform</h3>
-                    <p>Verified reward system with thousands of successful redemptions</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon black">⏰</div>
-                    <h3>Quick & Easy</h3>
-                    <p>Simple tasks that take just minutes to complete</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- How to Get Section -->
-    <section class="how-to-get">
-        <div class="container">
-            <h2 class="section-title">How to Get Your Target Gift Card</h2>
-            <p class="section-subtitle">Simple steps to unlock your shopping rewards</p>
-           
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-number red">1</div>
-                    <h3>Click to Start</h3>
-                    <p>Click the button below to access our reward platform</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number yellow">2</div>
-                    <h3>Complete Tasks</h3>
-                    <p>Finish simple tasks to earn your reward points</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-number black">3</div>
-                    <h3>Get Your Card</h3>
-                    <p>Receive your Target gift card and start shopping</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <h2>Ready to Transform Your Shopping?</h2>
-            <p>Join thousands of shoppers who have already claimed their Target gift cards</p>
-            <button class="cta-button" onclick="claimGiftCard()">
-                🎁 Get Your Target Gift Card
-            </button>
-            <div class="user-count">
-                <span>12,000+ users earned their gift cards</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <div class="container">
-            <h2 class="section-title">What Our Users Say</h2>
-           
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="stars">⭐⭐⭐⭐⭐</div>
-                    <blockquote>"I couldn't believe how easy it was! Got my gift card in just a few minutes and bought the cutest home decor."</blockquote>
-                    <div class="testimonial-author">- Madison C.</div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="stars">⭐⭐⭐⭐⭐</div>
-                    <blockquote>"Perfect for updating my room without spending my own money. The tasks were super simple!"</blockquote>
-                    <div class="testimonial-author">- Jessica L.</div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="stars">⭐⭐⭐⭐⭐</div>
-                    <blockquote>"This is legit! I've used multiple gift cards from here and always received them quickly."</blockquote>
-                    <div class="testimonial-author">- Emily R.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        // Toggle live activity panel
-function toggleLiveActivity() {
-    const panel = document.getElementById('live-activity');
-    if (panel.classList.contains('collapsed')) {
-        panel.classList.remove('collapsed');
-        panel.classList.add('expanded');
-        panel.onclick = null; // Remove click handler when expanded
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$750 Walmart Gift Card</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-}
 
-function collapseLiveActivity(event) {
-    event.stopPropagation(); // Prevent triggering parent click
-    const panel = document.getElementById('live-activity');
-    panel.classList.remove('expanded');
-    panel.classList.add('collapsed');
-    panel.onclick = toggleLiveActivity; // Re-add click handler
-}
-       
-        // Live counter updates
-        function updateCounters() {
-            const onlineCount = document.getElementById('online-count');
-            const claimedCount = document.getElementById('claimed-count');
-            const totalRedeemed = document.getElementById('total-redeemed');
-           
-            // Simulate live updates for online count (75-85 range)
-            setInterval(() => {
-                const currentOnline = parseInt(onlineCount.textContent);
-                const variation = Math.floor(Math.random() * 6) - 3; // -3 to +3
-                const newCount = Math.max(75, Math.min(85, currentOnline + variation));
-                onlineCount.textContent = newCount;
-            }, 5000);
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      color: #000;
+    }
 
-            // Simulate claimed today updates (slow increment, cap at 180)
-            setInterval(() => {
-                const currentClaimed = parseInt(claimedCount.textContent.replace(',', ''));
-                if (currentClaimed < 180) {
-                    const newClaimed = currentClaimed + 1;
-                    claimedCount.textContent = newClaimed.toLocaleString();
-                }
-            }, 45000); // Slower increment for realistic growth
+    .top-bar {
+      width: 100%;
+      color: #fff;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 16px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 40;
+      background: #0071ce;
+    }
 
-            // Simulate total redeemed updates (very slow increment)
-            setInterval(() => {
-                const currentTotal = parseInt(totalRedeemed.textContent.replace(',', ''));
-                const newTotal = currentTotal + 1;
-                totalRedeemed.textContent = newTotal.toLocaleString();
-            }, 60000); // Even slower for total count
-        }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 16px 16px;
+      background: #fff;
+      animation: fadeInUp 0.6s ease both;
+    }
 
-        // Claim gift card function
-        function claimGiftCard() {
-            window.location.href = 'https://rewarduplevel.com/aff_c?offer_id=317&aff_id=150406';
-        }
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-        // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            updateCounters();
-        });
-    </script>
+    .image-wrapper {
+      margin-bottom: 8px;
+      width: 100%;
+      max-width: 512px;
+      text-align: center;
+    }
+
+    .hero-image {
+      width: 77%;
+      max-width: 350px;
+      height: auto;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      color: #0071ce;
+      max-width: 512px;
+      line-height: 1.25;
+    }
+
+    .steps-card {
+      width: 100%;
+      max-width: 512px;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      background: #fff;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #0071ce;
+      color: #fff;
+    }
+
+    .step h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #000;
+    }
+
+    .claim-button {
+      width: 100%;
+      max-width: 448px;
+      font-weight: 600;
+      padding: 20px 24px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: #0071ce;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 10px 20px rgba(0, 113, 206, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .claim-button:hover {
+      transform: scale(1.02);
+    }
+
+    .claim-button-text {
+      text-align: left;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .cta-subtext {
+      font-size: 14px;
+      color: #4b5563;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-wrapper {
+      width: 100%;
+      max-width: 512px;
+      margin-bottom: 8px;
+    }
+
+    .testimonial-bar {
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .testimonial-bar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .testimonial-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #0071ce;
+      flex-shrink: 0;
+    }
+
+    .testimonial-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #000;
+      line-height: 1.4;
+    }
+
+    .testimonial-amount {
+      color: #22c55e;
+      font-weight: 600;
+    }
+
+    .faq-section {
+      margin-top: 40px;
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      width: 100%;
+      max-width: 512px;
+    }
+
+    .faq-section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0071ce;
+      text-align: center;
+    }
+
+    .faq-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      padding: 12px 16px;
+      background: #0071ce;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .faq-icon {
+      color: rgba(255, 255, 255, 0.7);
+      margin-left: 12px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      margin-top: 8px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.55;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .claim-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 0 16px;
+    }
+
+    .claim-popup-overlay.open {
+      display: flex;
+    }
+
+    .claim-popup {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 384px;
+      width: 100%;
+      box-shadow: 0 20px 25px rgba(0, 0, 0, 0.10), 0 8px 10px rgba(0, 0, 0, 0.10);
+      text-align: center;
+    }
+
+    .claim-popup-text {
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 20px;
+    }
+
+    .claim-popup-button {
+      width: 100%;
+      background: #0071ce;
+      color: #fff;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 15px rgba(0, 113, 206, 0.2);
+    }
+
+    .claim-popup-button:hover {
+      background: #005fa3;
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 30px;
+      }
+
+      .claim-button-text {
+        font-size: 20px;
+      }
+
+      .testimonial-text {
+        font-size: 16px;
+      }
+
+      .faq-section {
+        padding: 28px;
+      }
+
+      .faq-section h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="claim-popup-overlay" id="claimPopup">
+    <div class="claim-popup">
+      <p class="claim-popup-text">
+        Set your age to at least 18 years to get the gift card.
+      </p>
+
+      <button class="claim-popup-button" id="popupClaimButton">
+        Claim Now
+      </button>
+    </div>
+  </div>
+  <div class="top-bar">
+    14,500+ People Already Claimed
+  </div>
+
+  <main class="page">
+    <div class="image-wrapper">
+      <img
+        src="images/walmart.png"
+        alt="Walmart Gift Card"
+        class="hero-image"
+      />
+    </div>
+
+    <h1>$750 Walmart Gift Card</h1>
+
+    <section class="steps-card">
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Enter your email and basic info</h3>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Complete 3-5 sponsored deals</h3>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Receive your $750 Walmart Gift Card!</h3>
+        </div>
+      </div>
+    </section>
+
+    <button class="claim-button" id="claimButton">
+      <div class="claim-button-text">Claim Now</div>
+    </button>
+
+    <p class="cta-subtext">
+      Higher value deals = higher payout
+    </p>
+
+    <div class="testimonial-wrapper">
+      <div class="testimonial-bar" id="testimonialBar">
+        <span class="testimonial-dot"></span>
+        <p class="testimonial-text" id="testimonialText"></p>
+      </div>
+    </div>
+
+    <section class="faq-section">
+      <h2>Common Questions</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How long do the deals take?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">
+            Most deals take just a few minutes to complete. You can finish them at your own pace with no time limit once you've registered.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What are deals?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">
+            Deals are sponsored offers from partner brands — things like downloading apps, free trials, sign-ups, or short surveys. They're how your Walmart Gift Card is funded.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How many deals do I have to do?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">
+            We recommend completing 3-5 deals. The more you complete, the higher your Walmart Gift Card value climbs — up to $750.
+          </p>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>When will I receive my Walmart Gift Card?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <p class="faq-answer">
+            Once your deals are verified, you will receive your Walmart Gift Card instantly.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const baseUrl =
+      "https://giftclick.org/aff_c?offer_id=2596&aff_id=150406";
+
+    const claimPopup = document.getElementById("claimPopup");
+
+    document
+      .getElementById("claimButton")
+      .addEventListener("click", function () {
+        claimPopup.classList.add("open");
+      });
+
+    document
+      .getElementById("popupClaimButton")
+      .addEventListener("click", function () {
+        const params = new URLSearchParams(window.location.search);
+        const sourceValue = params.get("source");
+
+        const finalUrl = sourceValue
+          ? `${baseUrl}&source=${encodeURIComponent(sourceValue)}`
+          : baseUrl;
+
+        window.location.href = finalUrl;
+      });
+
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(function (item) {
+      const button = item.querySelector(".faq-question");
+
+      button.addEventListener("click", function () {
+        item.classList.toggle("open");
+      });
+    });
+
+    /* Testimonial rotation */
+    const notifications = [
+      `Olivia claimed <span class="testimonial-amount">$750</span> for completing 5 deals`,
+      `Charlotte received <span class="testimonial-amount">$650</span> for doing 4 deals`,
+      `Amelia received <span class="testimonial-amount">$500</span> for completing 4 deals`,
+      `Isla claimed <span class="testimonial-amount">$650</span> for doing 4 deals`,
+      `Ava claimed <span class="testimonial-amount">$750</span> for doing 5 deals`,
+      `Noah received <span class="testimonial-amount">$750</span> for completing 5 deals`,
+      `Grace claimed <span class="testimonial-amount">$500</span> for doing 3 deals`,
+      `Willow received <span class="testimonial-amount">$650</span> for completing 4 deals`,
+      `Harper claimed <span class="testimonial-amount">$750</span> for completing 5 deals`,
+      `Chloe claimed <span class="testimonial-amount">$500</span> for doing 3 deals`
+    ];
+
+    const testimonialBar = document.getElementById("testimonialBar");
+    const testimonialText = document.getElementById("testimonialText");
+
+    let currentIndex = 0;
+
+    testimonialText.innerHTML = notifications[currentIndex];
+
+    setTimeout(function () {
+      testimonialBar.classList.add("visible");
+    }, 1500);
+
+    setInterval(function () {
+      testimonialBar.classList.remove("visible");
+
+      setTimeout(function () {
+        currentIndex = (currentIndex + 1) % notifications.length;
+        testimonialText.innerHTML = notifications[currentIndex];
+        testimonialBar.classList.add("visible");
+      }, 350);
+    }, 9000);
+  </script>
 </body>
 </html>
