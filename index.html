@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>$750 Walmart Gift Card</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Eight Planets</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,519 +12,244 @@
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #fff;
-      color: #000;
-    }
-
-    .top-bar {
-      width: 100%;
-      color: #fff;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 16px;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 40;
-      background: #0071ce;
-    }
-
-    .page {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #e8ecf5;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 16px 16px;
-      background: #fff;
-      animation: fadeInUp 0.6s ease both;
+      background-color: #0b0f1f;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffff, transparent),
+        radial-gradient(1px 1px at 70% 20%, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 40% 80%, #ffffff, transparent),
+        radial-gradient(1px 1px at 85% 65%, #ffffff, transparent),
+        radial-gradient(2px 2px at 10% 90%, #ffffff, transparent),
+        radial-gradient(1px 1px at 55% 50%, #ffffff, transparent),
+        radial-gradient(ellipse at top, #1c2550, #0b0f1f 70%);
+      background-attachment: fixed;
     }
 
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .image-wrapper {
-      margin-bottom: 8px;
-      width: 100%;
-      max-width: 512px;
+    header {
       text-align: center;
+      padding: 60px 20px 30px;
     }
 
-    .hero-image {
-      width: 77%;
-      max-width: 350px;
-      height: auto;
-      border-radius: 16px;
-      display: block;
+    header h1 {
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #ffd27a, #ff9a6b, #9ab8ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    header p {
+      margin-top: 10px;
+      color: #aab3cc;
+      font-size: 1.1rem;
+    }
+
+    .grid {
+      max-width: 1000px;
       margin: 0 auto;
-    }
-
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 12px;
-      color: #0071ce;
-      max-width: 512px;
-      line-height: 1.25;
-    }
-
-    .steps-card {
-      width: 100%;
-      max-width: 512px;
-      border: 1px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 24px;
-      background: #fff;
-    }
-
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .step-number {
-      width: 40px;
-      height: 40px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      flex-shrink: 0;
-      background: #0071ce;
-      color: #fff;
-    }
-
-    .step h3 {
-      font-size: 16px;
-      font-weight: 600;
-      color: #000;
-    }
-
-    .claim-button {
-      width: 100%;
-      max-width: 448px;
-      font-weight: 600;
-      padding: 20px 24px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      background: #0071ce;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      box-shadow: 0 10px 20px rgba(0, 113, 206, 0.25);
-      transition: transform 0.2s ease;
-    }
-
-    .claim-button:hover {
-      transform: scale(1.02);
-    }
-
-    .claim-button-text {
-      text-align: left;
-      font-weight: 700;
-      font-size: 18px;
-    }
-
-    .cta-subtext {
-      font-size: 14px;
-      color: #4b5563;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .testimonial-wrapper {
-      width: 100%;
-      max-width: 512px;
-      margin-bottom: 8px;
-    }
-
-    .testimonial-bar {
-      border-radius: 16px;
-      border: 1px solid #e5e7eb;
-      background: #fff;
-      padding: 12px 16px;
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.10);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .testimonial-bar.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .testimonial-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: #0071ce;
-      flex-shrink: 0;
-    }
-
-    .testimonial-text {
-      font-size: 14px;
-      font-weight: 600;
-      color: #000;
-      line-height: 1.4;
-    }
-
-    .testimonial-amount {
-      color: #22c55e;
-      font-weight: 600;
-    }
-
-    .faq-section {
-      margin-top: 40px;
-      border-radius: 24px;
-      background: #fff;
-      border: 1px solid #e5e7eb;
       padding: 20px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-      width: 100%;
-      max-width: 512px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
     }
 
-    .faq-section h2 {
-      font-size: 24px;
-      font-weight: 700;
-      color: #0071ce;
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 25px 15px;
       text-align: center;
-    }
-
-    .faq-list {
-      margin-top: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .faq-item {
-      border-radius: 12px;
-      border: 1px solid #d1d5db;
-      padding: 12px 16px;
-      background: #0071ce;
-    }
-
-    .faq-question {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      text-align: left;
-      background: none;
-      border: none;
       cursor: pointer;
-      color: #fff;
-      font-weight: 600;
-      font-size: 16px;
+      transition: transform 0.25s, background 0.25s, border-color 0.25s;
     }
 
-    .faq-icon {
-      color: rgba(255, 255, 255, 0.7);
-      margin-left: 12px;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-      font-size: 20px;
-      line-height: 1;
+    .card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
+    .card.active {
+      border-color: #ffd27a;
     }
 
-    .faq-answer {
-      display: none;
-      margin-top: 8px;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.8);
-      line-height: 1.55;
+    .planet {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      position: relative;
+      box-shadow: inset -12px -8px 20px rgba(0, 0, 0, 0.5);
     }
 
-    .faq-item.open .faq-answer {
-      display: block;
+    .mercury { background: radial-gradient(circle at 30% 30%, #c9c9c9, #7a7a7a); }
+    .venus   { background: radial-gradient(circle at 30% 30%, #f5deb3, #c9a063); }
+    .earth   { background: radial-gradient(circle at 30% 30%, #6fb1ff, #1d5fb0 60%, #2e8b57); }
+    .mars    { background: radial-gradient(circle at 30% 30%, #ff8a5c, #a83a1a); }
+    .jupiter { background: repeating-linear-gradient(0deg, #d9b38c 0 10px, #b5835a 10px 18px, #e8cfa8 18px 26px); }
+    .saturn  { background: radial-gradient(circle at 30% 30%, #f3e2a9, #c4a35a); }
+    .uranus  { background: radial-gradient(circle at 30% 30%, #b8f1f5, #5fb8c4); }
+    .neptune { background: radial-gradient(circle at 30% 30%, #6f8cff, #2a3fa8); }
+
+    .saturn::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 30px;
+      border: 4px solid rgba(230, 210, 160, 0.8);
+      border-radius: 50%;
+      top: 25px;
+      left: -25px;
+      transform: rotate(-15deg);
     }
 
-    .claim-popup-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 0 16px;
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
     }
 
-    .claim-popup-overlay.open {
-      display: flex;
+    .card span {
+      font-size: 0.85rem;
+      color: #aab3cc;
     }
 
-    .claim-popup {
-      background: #fff;
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 384px;
-      width: 100%;
-      box-shadow: 0 20px 25px rgba(0, 0, 0, 0.10), 0 8px 10px rgba(0, 0, 0, 0.10);
-      text-align: center;
+    #info {
+      max-width: 700px;
+      margin: 30px auto 60px;
+      padding: 25px 30px;
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 4px solid #ffd27a;
+      border-radius: 10px;
+      line-height: 1.7;
     }
 
-    .claim-popup-text {
-      font-size: 18px;
-      line-height: 1.4;
-      font-weight: 700;
-      color: #000;
-      margin-bottom: 20px;
+    #info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #ffd27a;
     }
 
-    .claim-popup-button {
-      width: 100%;
-      background: #0071ce;
-      color: #fff;
-      font-weight: 700;
-      font-size: 17px;
-      padding: 16px 24px;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 10px 15px rgba(0, 113, 206, 0.2);
+    #info ul {
+      list-style: none;
+      margin-top: 10px;
     }
 
-    .claim-popup-button:hover {
-      background: #005fa3;
-    }
-
-    @media (min-width: 768px) {
-      h1 {
-        font-size: 30px;
-      }
-
-      .claim-button-text {
-        font-size: 20px;
-      }
-
-      .testimonial-text {
-        font-size: 16px;
-      }
-
-      .faq-section {
-        padding: 28px;
-      }
-
-      .faq-section h2 {
-        font-size: 30px;
-      }
+    #info li::before {
+      content: "✦ ";
+      color: #ffd27a;
     }
   </style>
 </head>
-
 <body>
-  <div class="claim-popup-overlay" id="claimPopup">
-    <div class="claim-popup">
-      <p class="claim-popup-text">
-        Set your age to at least 18 years to get the gift card.
-      </p>
 
-      <button class="claim-popup-button" id="popupClaimButton">
-        Claim Now
-      </button>
-    </div>
-  </div>
-  <div class="top-bar">
-    14,500+ People Already Claimed
-  </div>
+  <header>
+    <h1>The Eight Planets</h1>
+    <p>Tap a planet to learn something about it.</p>
+  </header>
 
-  <main class="page">
-    <div class="image-wrapper">
-      <img
-        src="images/walmart.png"
-        alt="Walmart Gift Card"
-        class="hero-image"
-      />
-    </div>
+  <section class="grid">
+    <div class="card" data-planet="mercury"><div class="planet mercury"></div><h2>Mercury</h2><span>Closest to the Sun</span></div>
+    <div class="card" data-planet="venus"><div class="planet venus"></div><h2>Venus</h2><span>The hottest planet</span></div>
+    <div class="card" data-planet="earth"><div class="planet earth"></div><h2>Earth</h2><span>Our home</span></div>
+    <div class="card" data-planet="mars"><div class="planet mars"></div><h2>Mars</h2><span>The red planet</span></div>
+    <div class="card" data-planet="jupiter"><div class="planet jupiter"></div><h2>Jupiter</h2><span>The largest planet</span></div>
+    <div class="card" data-planet="saturn"><div class="planet saturn"></div><h2>Saturn</h2><span>Famous for its rings</span></div>
+    <div class="card" data-planet="uranus"><div class="planet uranus"></div><h2>Uranus</h2><span>Spins on its side</span></div>
+    <div class="card" data-planet="neptune"><div class="planet neptune"></div><h2>Neptune</h2><span>The farthest planet</span></div>
+  </section>
 
-    <h1>$750 Walmart Gift Card</h1>
-
-    <section class="steps-card">
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>Enter your email and basic info</h3>
-        </div>
-
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>Complete 3-5 sponsored deals</h3>
-        </div>
-
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>Receive your $750 Walmart Gift Card!</h3>
-        </div>
-      </div>
-    </section>
-
-    <button class="claim-button" id="claimButton">
-      <div class="claim-button-text">Claim Now</div>
-    </button>
-
-    <p class="cta-subtext">
-      Higher value deals = higher payout
-    </p>
-
-    <div class="testimonial-wrapper">
-      <div class="testimonial-bar" id="testimonialBar">
-        <span class="testimonial-dot"></span>
-        <p class="testimonial-text" id="testimonialText"></p>
-      </div>
-    </div>
-
-    <section class="faq-section">
-      <h2>Common Questions</h2>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>How long do the deals take?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <p class="faq-answer">
-            Most deals take just a few minutes to complete. You can finish them at your own pace with no time limit once you've registered.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>What are deals?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <p class="faq-answer">
-            Deals are sponsored offers from partner brands — things like downloading apps, free trials, sign-ups, or short surveys. They're how your Walmart Gift Card is funded.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>How many deals do I have to do?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <p class="faq-answer">
-            We recommend completing 3-5 deals. The more you complete, the higher your Walmart Gift Card value climbs — up to $750.
-          </p>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>When will I receive my Walmart Gift Card?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <p class="faq-answer">
-            Once your deals are verified, you will receive your Walmart Gift Card instantly.
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
+  <section id="info">
+    <h3>Pick a planet</h3>
+    <p>Click any planet above and its facts will appear here.</p>
+  </section>
 
   <script>
-    const baseUrl =
-      "https://giftclick.org/?offer_id=3291&aff_id=150406";
+    const planets = {
+      mercury: {
+        name: "Mercury",
+        facts: [
+          "It goes around the Sun once every 88 Earth days.",
+          "It has no moons.",
+          "It is only slightly bigger than our Moon."
+        ]
+      },
+      venus: {
+        name: "Venus",
+        facts: [
+          "Its thick clouds trap heat, making it hotter than Mercury.",
+          "It spins in the opposite direction to most planets.",
+          "One day on Venus is longer than one year on Venus."
+        ]
+      },
+      earth: {
+        name: "Earth",
+        facts: [
+          "About 71% of its surface is covered by water.",
+          "It has one moon.",
+          "It is the only planet known to have life."
+        ]
+      },
+      mars: {
+        name: "Mars",
+        facts: [
+          "Its red colour comes from iron oxide (rust) in its soil.",
+          "It has the tallest volcano in the solar system, Olympus Mons.",
+          "It has two small moons, Phobos and Deimos."
+        ]
+      },
+      jupiter: {
+        name: "Jupiter",
+        facts: [
+          "More than 1,000 Earths could fit inside it.",
+          "Its Great Red Spot is a giant storm wider than Earth.",
+          "It has dozens of moons, including Ganymede, the biggest moon in the solar system."
+        ]
+      },
+      saturn: {
+        name: "Saturn",
+        facts: [
+          "Its rings are made mostly of ice and rock.",
+          "It is so light for its size that it would float in a big enough bathtub.",
+          "Its moon Titan has a thick atmosphere."
+        ]
+      },
+      uranus: {
+        name: "Uranus",
+        facts: [
+          "It is tilted so far that it rolls around the Sun on its side.",
+          "It looks blue-green because of methane gas.",
+          "It was the first planet found using a telescope."
+        ]
+      },
+      neptune: {
+        name: "Neptune",
+        facts: [
+          "It has the fastest winds in the solar system.",
+          "One trip around the Sun takes about 165 Earth years.",
+          "It was found using maths before anyone saw it."
+        ]
+      }
+    };
 
-    const claimPopup = document.getElementById("claimPopup");
+    const cards = document.querySelectorAll(".card");
+    const info = document.getElementById("info");
 
-    document
-      .getElementById("claimButton")
-      .addEventListener("click", function () {
-        claimPopup.classList.add("open");
-      });
+    cards.forEach(card => {
+      card.addEventListener("click", () => {
+        const planet = planets[card.dataset.planet];
 
-    document
-      .getElementById("popupClaimButton")
-      .addEventListener("click", function () {
-        const params = new URLSearchParams(window.location.search);
-        const sourceValue = params.get("source");
+        cards.forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
 
-        const finalUrl = sourceValue
-          ? `${baseUrl}&source=${encodeURIComponent(sourceValue)}`
-          : baseUrl;
-
-        window.location.href = finalUrl;
-      });
-
-    const faqItems = document.querySelectorAll(".faq-item");
-
-    faqItems.forEach(function (item) {
-      const button = item.querySelector(".faq-question");
-
-      button.addEventListener("click", function () {
-        item.classList.toggle("open");
+        info.innerHTML =
+          "<h3>" + planet.name + "</h3>" +
+          "<ul>" + planet.facts.map(fact => "<li>" + fact + "</li>").join("") + "</ul>";
       });
     });
-
-    /* Testimonial rotation */
-    const notifications = [
-      `Olivia claimed <span class="testimonial-amount">$750</span> for completing 5 deals`,
-      `Charlotte received <span class="testimonial-amount">$650</span> for doing 4 deals`,
-      `Amelia received <span class="testimonial-amount">$500</span> for completing 4 deals`,
-      `Isla claimed <span class="testimonial-amount">$650</span> for doing 4 deals`,
-      `Ava claimed <span class="testimonial-amount">$750</span> for doing 5 deals`,
-      `Noah received <span class="testimonial-amount">$750</span> for completing 5 deals`,
-      `Grace claimed <span class="testimonial-amount">$500</span> for doing 3 deals`,
-      `Willow received <span class="testimonial-amount">$650</span> for completing 4 deals`,
-      `Harper claimed <span class="testimonial-amount">$750</span> for completing 5 deals`,
-      `Chloe claimed <span class="testimonial-amount">$500</span> for doing 3 deals`
-    ];
-
-    const testimonialBar = document.getElementById("testimonialBar");
-    const testimonialText = document.getElementById("testimonialText");
-
-    let currentIndex = 0;
-
-    testimonialText.innerHTML = notifications[currentIndex];
-
-    setTimeout(function () {
-      testimonialBar.classList.add("visible");
-    }, 1500);
-
-    setInterval(function () {
-      testimonialBar.classList.remove("visible");
-
-      setTimeout(function () {
-        currentIndex = (currentIndex + 1) % notifications.length;
-        testimonialText.innerHTML = notifications[currentIndex];
-        testimonialBar.classList.add("visible");
-      }, 350);
-    }, 9000);
   </script>
+
 </body>
 </html>
